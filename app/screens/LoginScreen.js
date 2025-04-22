@@ -48,7 +48,7 @@ const LoginScreen = () => {
 
   useEffect(() => {
     // Configure Line login
-    LineLogin.setup("2006885089");
+    LineLogin.setup({ channelId: "2006885089" });
 
     // Check if user is already logged in
     checkIfLoggedIn();
