@@ -8,9 +8,20 @@ import * as Keychain from "react-native-keychain";
 const ServiceChat = ({ navigation, route }) => {
   const { id } = route.params || {};
   const { isclosed } = route.params || {};
+  const { anydesk } = route.params || {};
+  const { details } = route.params || {};
+  const { tel } = route.params || {};
+  const { date } = route.params || {};
   const [messages, setMessages] = useState([]);
   const [newMessage, setNewMessage] = useState('');
   const [myId, setMyId] = useState(0);
+
+  useEffect(() => {
+    navigation.setOptions({
+      title: `Ticket ID: ${id}`, // Set the header title to show the id
+    });
+  }, [navigation, id]);
+  
 
   // Get my id from keychain
   const fetchId = async () => {
@@ -78,6 +89,18 @@ const ServiceChat = ({ navigation, route }) => {
   const handleSend = () => {
     const sendMessage = async () => {
       try {
+        // Check if the message is empty
+        if (newMessage.trim() === '') {
+          console.log('Message is empty');
+          return;
+        }
+
+        // Check if the ticket is closed
+        if (isclosed) {
+          console.log('Ticket is closed, cannot send message');
+          return;
+        }
+
         // Get JWT token from keychain
         const credentials = await Keychain.getGenericPassword();
         if (!credentials) {
@@ -131,6 +154,15 @@ const ServiceChat = ({ navigation, route }) => {
         keyExtractor={item => item.id}
         renderItem={renderItem}
         contentContainerStyle={styles.chat}
+        ListHeaderComponent={
+          <View style={{ padding: 10, backgroundColor: '#fff', borderBottomWidth: 1, borderColor: '#ddd' }}>
+            <Text><Text style={{ fontSize: 14, color: '#666', fontWeight: 'bold' }}>Status: </Text><Text style={{ fontSize: 14, color: '#666' }}>{isclosed ? 'Closed' : 'Open'}</Text></Text>
+            <Text><Text style={{ fontSize: 14, color: '#666', fontWeight: 'bold' }}>Date: </Text><Text style={{ fontSize: 14, color: '#666' }}>{date ? date.split('T')[0] : '-'}</Text></Text>
+            <Text><Text style={{ fontSize: 14, color: '#666', fontWeight: 'bold' }}>Details: </Text><Text style={{ fontSize: 14, color: '#666' }}>{details ? details : '-'}</Text></Text>
+            <Text><Text style={{ fontSize: 14, color: '#666', fontWeight: 'bold' }}>Tel: </Text><Text style={{ fontSize: 14, color: '#666' }}>{tel ? tel : '-'}</Text></Text>
+            <Text><Text style={{ fontSize: 14, color: '#666', fontWeight: 'bold' }}>Anydesk: </Text><Text style={{ fontSize: 14, color: '#666' }}>{anydesk ? anydesk : '-'}</Text></Text>
+          </View>
+        }
       />
   
       {!isclosed && (
@@ -141,11 +173,11 @@ const ServiceChat = ({ navigation, route }) => {
             value={newMessage}
             onChangeText={setNewMessage}
           />
-          <TouchableOpacity style={styles.closeButton} onPress={handleCloseTicket}>
-            <Text style={styles.sendText}>ปิด Ticket</Text>
-          </TouchableOpacity>
           <TouchableOpacity style={styles.sendButton} onPress={handleSend}>
             <Text style={styles.sendText}>Send</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.closeButton} onPress={handleCloseTicket}>
+            <Text style={styles.sendText}>ปิด Ticket</Text>
           </TouchableOpacity>
         </View>
       )}

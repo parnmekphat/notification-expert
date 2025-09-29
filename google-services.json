@@ -7,6 +7,35 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:414516543961:android:6c218f8ece5d93415599c8",
+        "android_client_info": {
+          "package_name": "com.expert.SmartEasyOPD"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "414516543961-u4ejjjutasqa25t62b91s6s18f88deuv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfczOFqUxeWxqTZnz8BsfjRFltSVzB-sg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "414516543961-u4ejjjutasqa25t62b91s6s18f88deuv.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:414516543961:android:c4d07cf035812f5a5599c8",
         "android_client_info": {
           "package_name": "com.nundorn.expert.myApp"

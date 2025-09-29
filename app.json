@@ -2,7 +2,7 @@
   "expo": {
     "name": "SmartEasyOPD",
     "slug": "myApp",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -14,7 +14,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.nundorn.expert.myApp",
+      "bundleIdentifier": "com.expert.SmartEasyOPD",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -24,7 +24,7 @@
         "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.nundorn.expert.myApp",
+      "package": "com.expert.SmartEasyOPD",
       "googleServicesFile": "google-services.json"
     },
     "web": {

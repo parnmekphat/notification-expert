@@ -93,7 +93,7 @@ const ServiceSummaryScreen = ({ navigation }) => {
                                     elevation: 5,
                                 }
                             ]}
-                            onPress={() => navigation.navigate('ServiceChat', { id: item.id, isclosed: item.is_closed })}
+                            onPress={() => navigation.navigate('ServiceChat', { id: item.id, isclosed: item.is_closed, date: item.date, details: item.details, anydesk: item.anydesk, tel: item.tel })}
                         >
                             <Text style={[styles.title, { fontSize: 16, color: '#333', marginBottom: 5 }]} numberOfLines={1}>
                                 [{item.id}] {date}: {item.hos_name}

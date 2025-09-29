@@ -10,7 +10,6 @@ import {
   Alert,
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import * as WebBrowser from "expo-web-browser";
 import LineLogin from "@xmartlabs/react-native-line";
 import { GoogleSignin } from "@react-native-google-signin/google-signin";
 import * as Keychain from "react-native-keychain";
@@ -103,6 +102,11 @@ const LoginScreen = () => {
     } catch (error) {
       console.error(error);
       Alert.alert("Error", "เกิดข้อผิดพลาดในการเข้าสู่ระบบด้วย Line");
+      Alert.alert(
+        "Error",
+        error.message || "เกิดข้อผิดพลาดในการเข้าสู่ระบบด้วย Line"
+      );
+      console.log("Line login error:", error);
     }
   };
 

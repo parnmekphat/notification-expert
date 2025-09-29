@@ -33,12 +33,12 @@ const ServiceScreen = ({ navigation }) => {
   };
 
   const showMode = (currentMode) => {
-    setShow(true);
-    setMode(currentMode);
+    // setShow(true);
+    // setMode(currentMode);
   };
 
   const showDatepicker = () => {
-    showMode("date");
+    // showMode("date");
   };
 
   const pickImage = async () => {
@@ -60,7 +60,7 @@ const ServiceScreen = ({ navigation }) => {
     var serviceId = null;
 
     // Check if all fields are filled
-    if (!hosName || !detail || !phone) {
+    if (!hosName || !detail ) {
       alert("กรุณากรอกข้อมูลให้ครบถ้วน");
       return;
     }
@@ -70,12 +70,6 @@ const ServiceScreen = ({ navigation }) => {
     // console.log("phone", phone);
     // console.log("date", date.toISOString());
     // console.log("image", image);
-
-    // Check if phone number is valid
-    if (phone.length !== 10) {
-      alert("กรุณากรอกเบอร์โทรให้ถูกต้อง");
-      return;
-    }
 
     // Get user credentials from Keychain
     const credentials = await Keychain.getGenericPassword();
@@ -166,6 +160,7 @@ const ServiceScreen = ({ navigation }) => {
           <View style={styles.box}>
             <Text style={styles.title}>ชื่อสถานพยาบาล</Text>
             <TextInput
+              maxLength={255}
               style={styles.input}
               placeholder="กรอกชื่อสถานพยาบาล"
               value={hosName}
@@ -217,12 +212,11 @@ const ServiceScreen = ({ navigation }) => {
           </View>
 
           <View style={styles.box}>
-            <Text style={styles.title}>เบอร์โทรติดต่อกลับ</Text>
+            <Text style={styles.title}>ช่องทางติดต่อกลับ (ถ้ามี)</Text>
             <TextInput
-              maxLength={10}
-              inputMode="tel"
+              maxLength={255}
               style={styles.input}
-              placeholder="กรอกเบอร์โทร"
+              placeholder="กรอกช่องทางติดต่อกลับ"
               value={phone}
               onChange={(text) => setPhone(text.nativeEvent.text)}
             />

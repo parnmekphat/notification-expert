@@ -5,7 +5,7 @@ import * as Keychain from "react-native-keychain";
 
 const ExpertServiceScreen = ({ navigation }) => {
     const [data, setData] = React.useState([]);
-    const [filter, setFilter] = React.useState('all'); // 'all', 'open', or 'closed'
+    const [filter, setFilter] = React.useState('open'); // 'all', 'open', or 'closed'
     const [searchId, setSearchId] = React.useState(''); // State สำหรับการค้นหา id
 
     const fetchData = async () => {
@@ -93,7 +93,7 @@ const ExpertServiceScreen = ({ navigation }) => {
                                 styles.serviceBox1,
                                 { borderLeftWidth: 5, borderLeftColor: item.is_closed ? 'green' : 'orange', marginBottom: 5 }
                             ]}
-                            onPress={() => navigation.navigate('ServiceChat', { id: item.id, isclosed: item.is_closed })}
+                            onPress={() => navigation.navigate('ServiceChat', { id: item.id, isclosed: item.is_closed, date: item.date, details: item.details, anydesk: item.anydesk, tel: item.tel })}
                         >
                             <Text style={[styles.title, { fontSize: 16, color: '#333', marginBottom: 5 }]} numberOfLines={1}>
                                 [{item.id}] {date}: {item.hos_name}

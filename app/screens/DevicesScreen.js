@@ -7,8 +7,10 @@ import {
   RefreshControl,
   Dimensions,
   FlatList,
+  StatusBar,
 } from "react-native";
 import * as Keychain from "react-native-keychain";
+import { MaterialIcons } from "@expo/vector-icons"; // ✅ เพิ่ม icon ที่ต้องการ
 
 const DevicesScreen = () => {
   const [refreshing, setRefreshing] = React.useState(false);
@@ -34,7 +36,6 @@ const DevicesScreen = () => {
       const data = await response.json();
       setData(data);
 
-      // Count devices
       let total = 0;
       let normal = 0;
       let abnormal = 0;
@@ -44,19 +45,17 @@ const DevicesScreen = () => {
         else abnormal++;
       });
       console.log(`Total: ${total}, Normal: ${normal}, Abnormal: ${abnormal}`);
-      // Set Data
       setTotal(total);
       setNormal(normal);
       setAbnormal(abnormal);
     };
+
     const fetchDataSources = async () => {
       const response = await fetch(
         "https://smarteasyopd.com/ExpertMobileApp/api/v1/users/images",
         {
           method: "GET",
-          headers: {
-            Accept: "*/*",
-          },
+          headers: { Accept: "*/*" },
         }
       );
       const data = await response.json();
@@ -71,13 +70,11 @@ const DevicesScreen = () => {
   }, []);
 
   useEffect(() => {
-    // Get keychain
     const getCredentials = async () => {
       const credentials = await Keychain.getGenericPassword();
       console.log(credentials["username"]);
     };
 
-    // Fetch devices
     const fetchDevices = async () => {
       const credentials = await Keychain.getGenericPassword();
       console.log("Fetching devices");
@@ -94,7 +91,6 @@ const DevicesScreen = () => {
       const data = await response.json();
       setData(data);
 
-      // Count devices
       let total = 0;
       let normal = 0;
       let abnormal = 0;
@@ -104,19 +100,17 @@ const DevicesScreen = () => {
         else abnormal++;
       });
       console.log(`Total: ${total}, Normal: ${normal}, Abnormal: ${abnormal}`);
-      // Set Data
       setTotal(total);
       setNormal(normal);
       setAbnormal(abnormal);
     };
+
     const fetchDataSources = async () => {
       const response = await fetch(
         "https://smarteasyopd.com/ExpertMobileApp/api/v1/users/images",
         {
           method: "GET",
-          headers: {
-            Accept: "*/*",
-          },
+          headers: { Accept: "*/*" },
         }
       );
       const data = await response.json();
@@ -124,7 +118,6 @@ const DevicesScreen = () => {
       console.log(data);
     };
 
-    // Call functions
     getCredentials();
     fetchDevices();
     fetchDataSources();
@@ -132,6 +125,7 @@ const DevicesScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="dark-content" backgroundColor="#FAFAFA" />
       <ScrollView
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -151,7 +145,6 @@ const DevicesScreen = () => {
           </Text>
         )}
 
-        {/* Small Dashboard */}
         {data.length > 0 && (
           <View
             style={{
@@ -174,34 +167,33 @@ const DevicesScreen = () => {
             </View>
           </View>
         )}
+
         <FlatList
           data={data}
           keyExtractor={(item) => item.machine_id}
           numColumns={1}
           scrollEnabled={false}
-          // key={"flatlist-2"}
           renderItem={({ item }) => (
             <View style={styles.card}>
-              {/* <Image source={{ uri: item.image }} style={styles.image} /> */}
               <View style={styles.content}>
                 <Text style={styles.title} numberOfLines={1}>
                   เครื่อง {item.machine_id}
                 </Text>
                 <Text style={styles.title} numberOfLines={1}>
-                  {item.device_name ? item.device_name : "ไม่แสดงชื่อเครื่อง"}
+                  {item.device_name || "ไม่แสดงชื่อเครื่อง"}
                 </Text>
                 <Text style={styles.subtitle} numberOfLines={1}>
-                  {item.name ? item.name : "ไม่แสดงชื่อโรงพยาบาล"}
+                  {item.name || "ไม่แสดงชื่อโรงพยาบาล"}
                 </Text>
                 <Text style={styles.subtitle} numberOfLines={1}>
-                  สถานะ: {item.status ? "ปกติ" : "ปิดใช้งาน"}
+                  สถานะ: {item.status === 1 ? "ปกติ" : "ปิดใช้งาน"}
                 </Text>
               </View>
-              {item.status === 1 ? (
-                <Text style={{ color: "green" }}>✔️</Text>
-              ) : (
-                <Text style={{ color: "red" }}>❌</Text>
-              )}
+              <MaterialIcons
+                name={item.status === 1 ? "check-circle" : "cancel"}
+                size={28}
+                color={item.status === 1 ? "green" : "red"}
+              />
             </View>
           )}
         />
@@ -226,7 +218,8 @@ const styles = {
   },
   card: {
     flex: 1,
-    flexDirection: "column",
+    flexDirection: "row",
+    justifyContent: "space-between",
     alignItems: "center",
     padding: 15,
     margin: 5,
@@ -241,17 +234,18 @@ const styles = {
     borderWidth: 2,
   },
   content: {
-    alignItems: "center",
+    flex: 1,
+    marginRight: 10,
   },
   title: {
     fontSize: 16,
     fontWeight: "bold",
-    textAlign: "center",
+    textAlign: "left",
   },
   subtitle: {
     fontSize: 14,
     color: "gray",
-    textAlign: "center",
+    textAlign: "left",
   },
 };
 
