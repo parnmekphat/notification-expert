@@ -92,7 +92,7 @@ const HomeScreen = ({ navigation }) => {
       let abnormal = 0;
       data.forEach((item) => {
         total++;
-        if (item.status === 1) normal++;
+        if (item.logType ===  "OPEN") normal++;
         else abnormal++;
       });
       console.log(`Total: ${total}, Normal: ${normal}, Abnormal: ${abnormal}`);
@@ -165,7 +165,7 @@ const HomeScreen = ({ navigation }) => {
       let abnormal = 0;
       data.forEach((item) => {
         total++;
-        if (item.status === 1) normal++;
+        if (item.logType ===  "OPEN" ) normal++;
         else abnormal++;
       });
       console.log(`Total: ${total}, Normal: ${normal}, Abnormal: ${abnormal}`);
@@ -521,12 +521,12 @@ async function registerForPushNotificationsAsync() {
     return;
   }
 
-  const { status: existingStatus } = await Notifications.getPermissionsAsync();
+  const { logType: existingStatus } = await Notifications.getPermissionsAsync();
   let finalStatus = existingStatus;
 
   if (existingStatus !== "granted") {
-    const { status } = await Notifications.requestPermissionsAsync();
-    finalStatus = status;
+    const { logType } = await Notifications.requestPermissionsAsync();
+    finalStatus = logType;
   }
 
   if (finalStatus !== "granted") {

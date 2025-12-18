@@ -1,28 +1,71 @@
-// Top-level build file where you can add configuration options common to all sub-projects/modules.
 
 buildscript {
     ext {
         buildToolsVersion = findProperty('android.buildToolsVersion') ?: '35.0.0'
         minSdkVersion = Integer.parseInt(findProperty('android.minSdkVersion') ?: '24')
         compileSdkVersion = Integer.parseInt(findProperty('android.compileSdkVersion') ?: '35')
-        targetSdkVersion = Integer.parseInt(findProperty('android.targetSdkVersion') ?: '34')
-        kotlinVersion = findProperty('android.kotlinVersion') ?: '1.9.25'
+        targetSdkVersion = Integer.parseInt(findProperty('android.targetSdkVersion') ?: '35')
+        kotlinVersion = findProperty('android.kotlinVersion') ?: findProperty('kotlinVersion') ?: '1.9.25'
 
         ndkVersion = "26.1.10909125"
     }
+    def agpVersion = findProperty('android.agpVersion') ?: findProperty('agpVersion') ?: '8.4.0'
+    def kotlinVersionForBuildscript = findProperty('android.kotlinVersion') ?: findProperty('kotlinVersion') ?: '1.9.25'
     repositories {
+        gradlePluginPortal()
         google()
         mavenCentral()
     }
     dependencies {
         classpath 'com.google.gms:google-services:4.4.1'
-        classpath('com.android.tools.build:gradle')
-        classpath('com.facebook.react:react-native-gradle-plugin')
-        classpath('org.jetbrains.kotlin:kotlin-gradle-plugin')
+        classpath("com.android.tools.build:gradle:${agpVersion}")
+        classpath("com.facebook.react:react-native-gradle-plugin")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${kotlinVersionForBuildscript}")
     }
 }
 
+// Expose common SDK versions on rootProject.ext for included/composite builds that expect them.
+ext {
+    compileSdkVersion = Integer.parseInt(findProperty('android.compileSdkVersion') ?: '35')
+    targetSdkVersion = Integer.parseInt(findProperty('android.targetSdkVersion') ?: '34')
+    minSdkVersion = Integer.parseInt(findProperty('android.minSdkVersion') ?: '24')
+}
+
 apply plugin: "com.facebook.react.rootproject"
+
+// Ensure SDK versions are applied before any Android plugin config in subprojects/composite builds.
+gradle.beforeProject { proj ->
+    proj.plugins.withId('com.android.application') {
+        def androidExt = proj.extensions.findByName('android')
+        if (androidExt != null) {
+            androidExt.compileSdk = rootProject.ext.compileSdkVersion
+            if (androidExt.hasProperty('compileSdkVersion')) {
+                androidExt.compileSdkVersion rootProject.ext.compileSdkVersion
+            }
+            androidExt.defaultConfig {
+                minSdk rootProject.ext.minSdkVersion
+                minSdkVersion rootProject.ext.minSdkVersion
+                targetSdk rootProject.ext.targetSdkVersion
+                targetSdkVersion rootProject.ext.targetSdkVersion
+            }
+        }
+    }
+    proj.plugins.withId('com.android.library') {
+        def androidExt = proj.extensions.findByName('android')
+        if (androidExt != null) {
+            androidExt.compileSdk = rootProject.ext.compileSdkVersion
+            if (androidExt.hasProperty('compileSdkVersion')) {
+                androidExt.compileSdkVersion rootProject.ext.compileSdkVersion
+            }
+            androidExt.defaultConfig {
+                minSdk rootProject.ext.minSdkVersion
+                minSdkVersion rootProject.ext.minSdkVersion
+                targetSdk rootProject.ext.targetSdkVersion
+                targetSdkVersion rootProject.ext.targetSdkVersion
+            }
+        }
+    }
+}
 
 allprojects {
     repositories {
@@ -38,5 +81,19 @@ allprojects {
         google()
         mavenCentral()
         maven { url 'https://www.jitpack.io' }
+    }
+}
+
+// Debug helper: log compileSdk/minSdk/targetSdk for each Android project during configuration.
+gradle.projectsEvaluated {
+    subprojects { proj ->
+        if (proj.plugins.hasPlugin('com.android.application') || proj.plugins.hasPlugin('com.android.library')) {
+            try {
+                def ext = proj.extensions.findByName('android')
+                println("[SDK CHECK] ${proj.path} compileSdk=${ext?.compileSdkVersion ?: ext?.compileSdk} minSdk=${ext?.defaultConfig?.minSdkVersion} targetSdk=${ext?.defaultConfig?.targetSdkVersion}")
+            } catch (ignored) {
+                println("[SDK CHECK] ${proj.path} compileSdk=<error reading>")
+            }
+        }
     }
 }

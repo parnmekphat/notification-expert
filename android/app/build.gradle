@@ -84,32 +84,38 @@ android {
     ndkVersion rootProject.ext.ndkVersion
 
     buildToolsVersion rootProject.ext.buildToolsVersion
-    compileSdk rootProject.ext.compileSdkVersion
+    // Hardcode SDK versions to avoid missing values during plugin configuration.
+    compileSdkVersion 35
+    compileSdk 35
 
     namespace 'com.expert.SmartEasyOPD'
     defaultConfig {
         applicationId 'com.expert.SmartEasyOPD'
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "1.1.0"
+        minSdkVersion 24
+        targetSdkVersion 35
+        versionCode 8
+        versionName "1.1.6"
     }
-    signingConfigs {
+     signingConfigs {
         debug {
             storeFile file('debug.keystore')
             storePassword 'android'
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        release {
+            storeFile file('../upload-key.jks')          // ← ชื่อไฟล์ keystore ที่คุณสร้าง
+            storePassword '1kobb@ll'           // ← password ตอน gen key
+            keyAlias 'upload'                        // ← alias ที่ใช้ตอน gen key
+            keyPassword '1kobb@ll'             // ส่วนใหญ่ใช้ตัวเดียวกันกับ storePassword
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
-        release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+         release {
+            signingConfig signingConfigs.release      // ✅ เปลี่ยนมาใช้ release key
             shrinkResources (findProperty('android.enableShrinkResourcesInReleaseBuilds')?.toBoolean() ?: false)
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"

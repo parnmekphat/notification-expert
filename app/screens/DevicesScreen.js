@@ -41,7 +41,7 @@ const DevicesScreen = () => {
       let abnormal = 0;
       data.forEach((item) => {
         total++;
-        if (item.status === 1) normal++;
+        if (item.logType === "OPEN") normal++;
         else abnormal++;
       });
       console.log(`Total: ${total}, Normal: ${normal}, Abnormal: ${abnormal}`);
@@ -96,7 +96,7 @@ const DevicesScreen = () => {
       let abnormal = 0;
       data.forEach((item) => {
         total++;
-        if (item.status === 1) normal++;
+        if (item.logType ===  "OPEN") normal++;
         else abnormal++;
       });
       console.log(`Total: ${total}, Normal: ${normal}, Abnormal: ${abnormal}`);
@@ -186,13 +186,13 @@ const DevicesScreen = () => {
                   {item.name || "ไม่แสดงชื่อโรงพยาบาล"}
                 </Text>
                 <Text style={styles.subtitle} numberOfLines={1}>
-                  สถานะ: {item.status === 1 ? "ปกติ" : "ปิดใช้งาน"}
+                สถานะ:{" "} {item.logType === "OPEN" ? "ปกติ": item.logType === "Error" ? "ตรวจพบ Error กรุณาติดต่อ" : "ปิดใช้งาน"}
                 </Text>
               </View>
               <MaterialIcons
-                name={item.status === 1 ? "check-circle" : "cancel"}
-                size={28}
-                color={item.status === 1 ? "green" : "red"}
+                name={ item.logType === "OPEN" ? "check-circle" : item.logType === "Error" ? "warning": "cancel"}
+                size={28} 
+                color={ item.logType === "OPEN" ? "green" : item.logType === "Error" ? "gold" : "red"}
               />
             </View>
           )}
